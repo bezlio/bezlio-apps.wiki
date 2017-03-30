@@ -36,3 +36,17 @@ this.dataSubscriptionResult.forEach(ds => {
 So with this understanding of the basic logic you can extend what the Bezlio interface allows you to do by default.
 
 # Contents
+
+* Adding special events to an Area chart
+
+The FusionCharts gallery (http://www.fusioncharts.com/charts/line-area-charts/) shows an example of an area chart with special events added.  In order to implement this you need add a few additional properties on top of the normal label and value.  Here is an example of adding those properties when the age is over 40 using the prior examples:
+
+```
+this.dataSubscriptionResult.forEach(ds => {
+  if (ds['Age'] > 40) {
+    this.config.dataSource.data.push({label: ds['Name'], value: ds['Age'], displayvalue: 'Over 40'});
+  } else {
+    this.config.dataSource.data.push({label: ds['Name'], value: ds['Age']});
+  }
+});
+```
