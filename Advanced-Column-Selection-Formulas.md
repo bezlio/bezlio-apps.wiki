@@ -50,3 +50,37 @@ this.dataSubscriptionResult.forEach(ds => {
   }
 });
 ```
+
+* Adding a second series to a chart
+
+We are still in the process of making nice templates to graphically design multi-series charts, but you can actually do it right now using the advanced column selection formulas.  First off, you need to make sure you are using a chart type that supports multi-series.  The easiest way to tell is to go to http://www.fusioncharts.com/dev/getting-started/list-of-charts.html and then look for the types not specifically noted as single series.  So, as an example, lets pick 'Multi-series 2D Single Y Combination Chart (Column + Line + Area)' (this one lets you mash up various chart types onto a single canvas).  You can click on the link on that site to view more details and see the data format that it expects.  But, in summary, this chart type expects that you define a list of categories which will serve as the X-axis and then you add as many data sets as you like giving them a property to tell them what to render as (area, line, etc).  This example is comparing the current year sales (which we have exposed in a column in our data subscription named 'Curr12' versus prior year 'Prior12'.  
+
+```
+var monthNames = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+this.config.dataSource.categories = [];
+this.config.dataSource.categories.push({category: []});
+
+this.config.dataSource.dataset = [];
+this.config.dataSource.dataset.push({
+               seriesname: "Current",
+               renderas: "area",
+               showValues: 0,
+               data: []
+});
+this.config.dataSource.dataset.push({
+               seriesname: "Prior",
+               renderas: "line",
+               showValues: 0,
+               data: []
+});
+
+this.dataSubscriptionResult.forEach(ds => {
+  this.config.dataSource.categories[0].category.push({label: monthNames[ds['InvMonth']-1]});
+  this.config.dataSource.dataset[0].data.push({value: ds['Curr12']});
+  this.config.dataSource.dataset[1].data.push({value: ds['Prior12']});
+});
+
+```
